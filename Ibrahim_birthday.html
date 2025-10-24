@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Happy Birthday My Handsome 💖</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --wine:#7b1322;
+      --wine-light:#9e2633;
+      --soft:#fff6f8;
+    }
+    *{box-sizing:border-box;font-family: "Poppins", sans-serif; }
+    body,html{height:100%;margin:0;background: linear-gradient(180deg,#fce6ea 0%, #ffeef1 40%);}
+    .page{display:none;height:100vh;width:100vw;align-items:center;justify-content:center;padding:20px;}
+    .active{display:flex;}
+    /* Page 1 - Heart */
+    .center-col{display:flex;flex-direction:column;align-items:center;gap:18px;}
+    .wine-heart{
+      width:220px;height:200px;position:relative;transform:rotate(-45deg);
+      animation:beat 1000ms infinite;
+      filter:drop-shadow(0 6px 18px rgba(0,0,0,0.25));
+    }
+    .wine-heart::before, .wine-heart::after{
+      content:"";position:absolute;width:220px;height:200px;border-radius:50%;
+      background: linear-gradient(180deg,var(--wine) 0%, var(--wine-light) 100%);
+    }
+    .wine-heart::before{left:0;top:-110px;}
+    .wine-heart::after{left:110px;top:0;}
+    @keyframes beat{
+      0%,100%{ transform: rotate(-45deg) scale(1); }
+      50%{ transform: rotate(-45deg) scale(1.12); }
+    }
+    h1{color:var(--wine);font-size:2.4rem;margin:0;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,0.12);}
+    .btn{
+      background:var(--wine);color:white;border:none;padding:12px 24px;border-radius:30px;font-weight:700;
+      cursor:pointer;font-size:1rem;box-shadow:0 8px 18px rgba(123,19,34,0.18);transition:transform .15s;
+    }
+    .btn:active{transform:translateY(2px) scale(.99);}
+    .sub{color:#6d2a33;font-size:.95rem;opacity:.9;}
+    /* Page 2 - Picture */
+    .photo-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+    .photo{width:86vmin;max-width:560px;height:86vmin;max-height:560px;border-radius:16px;object-fit:cover;
+           box-shadow:0 18px 40px rgba(0,0,0,0.3);border:6px solid rgba(255,255,255,0.5);}
+    .caption{font-size:1.1rem;color:var(--wine);font-weight:600;margin-top:6px;text-align:center;}
+    /* Page 3 - Cake + balloons */
+    .stage{position:relative;min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}
+    .balloon{position:absolute;top:-20vh;width:60px;height:80px;border-radius:50%;opacity:.95;}
+    .balloon::after{content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:18px;background:rgba(0,0,0,.15);transform:translateX(-50%);}
+    @keyframes floatDown{0%{transform:translateY(-30vh)}100%{transform:translateY(120vh)}}
+    /* cake simple */
+    .cake{
+      width:300px;height:220px;border-radius:12px;background:linear-gradient(180deg,#fff8f9,#ffe6ea);
+      box-shadow:0 18px 40px rgba(0,0,0,0.25);display:flex;align-items:flex-end;justify-content:center;padding-bottom:20px;position:relative;
+    }
+    .cake-tier{width:220px;height:120px;background:linear-gradient(#ffe9ec,#ffd4da);border-radius:10px;position:relative;box-shadow:inset 0 6px 12px rgba(0,0,0,0.06);}
+    .candle{width:10px;height:34px;background:#ffe082;border-radius:6px;position:absolute;top:-38px;left:50%;transform:translateX(-50%);}
+    .flame{width:10px;height:12px;background:linear-gradient(180deg,#fff59d,#ffb74d);border-radius:50%;position:absolute;top:-10px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 6px rgba(255,140,0,0.2))}
+    /* white note */
+    .note{background:white;padding:28px;border-radius:14px;max-width:780px;box-shadow:0 18px 40px rgba(0,0,0,0.18);color:#333;}
+    .note p{line-height:1.6;margin:0;font-size:1.05rem;}
+    /* final screen */
+    .final{font-size:1.4rem;color:var(--wine);text-align:center;padding:40px;}
+    /* responsive */
+    @media (max-width:520px){
+      .wine-heart{width:160px;height:140px}
+      .wine-heart::before,.wine-heart::after{width:160px;height:140px}
+      h1{font-size:1.6rem}
+      .photo{width:92vw;height:60vh}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO (will play after first click by user) -->
+  <audio id="bgm" src="happy-birthday-357371.mp3" preload="auto"></audio>
+
+  <!-- PAGE 1: Intro with wine-red heart -->
+  <section id="page1" class="page active">
+    <div class="center-col">
+      <div class="wine-heart" aria-hidden="true"></div>
+      <h1>Happy Birthday My Handsome ❤️</h1>
+      <div class="sub">A little surprise for Ibrahim — click to begin 🎁</div>
+      <button class="btn" id="beginBtn">Begin your surprise</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: The single picture + caption -->
+  <section id="page2" class="page">
+    <div class="photo-wrap">
+      <img id="mainPhoto" class="photo" src="My Handsome pathan.jpg" alt="Ibrahim smiling">
+      <div class="caption">My Handsome Pathan — Keep shining always ✨</div>
+      <button class="btn" id="celebrateBtn">Let's celebrate</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: Cake + balloons -->
+  <section id="page3" class="page">
+    <div class="stage" id="stage">
+      <!-- balloons created by JS -->
+      <div class="cake" aria-hidden="true">
+        <div class="cake-tier"></div>
+        <div class="candle" style="left:calc(50% - 20px)"><div class="flame"></div></div>
+      </div>
+      <div class="sub">Balloons are falling — make a wish! 🎈</div>
+      <button class="btn" id="continueBtn">Continue to next</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4: White note with translation -->
+  <section id="page4" class="page">
+    <div class="note">
+      <p>
+        <strong>Happy Birthday, My Handsome Pathan</strong><br><br>
+        You are my best friend and I am so happy for you on this very special day. May Allah grant you abundant happiness, fulfill all your wishes, bless you with long life and great health, and grant you much success — Ameen. I never imagined I would receive such a lovely gift in the form of you. You are very kind, and I wish you always stay by my side. I don't know if that will happen or not, but this is my wish. Thank you so much for coming into my life.
+      </p>
+      <div style="height:18px"></div>
+      <button class="btn" id="nikallBtn">Nikall</button>
+    </div>
+  </section>
+
+  <!-- PAGE 5: Funny goodbye -->
+  <section id="page5" class="page">
+    <div class="final">
+      <div>Shokha na ho mera handsome Pathan —</div>
+      <div style="margin-top:18px;font-weight:800;color:#aa1f2d">Nikal jaa ab, dafa ho! 😆</div>
+    </div>
+  </section>
+
+<script>
+  // pages
+  const p1 = document.getElementById('page1');
+  const p2 = document.getElementById('page2');
+  const p3 = document.getElementById('page3');
+  const p4 = document.getElementById('page4');
+  const p5 = document.getElementById('page5');
+
+  const bgm = document.getElementById('bgm');
+  // ensure names match files you uploaded in same folder
+  // Buttons
+  document.getElementById('beginBtn').addEventListener('click', () => {
+    // user gesture allows audio play
+    bgm.currentTime = 0;
+    bgm.volume = 0.85;
+    bgm.play().catch(()=>{/* autoplay may be blocked on some browsers but user click should allow */});
+    showPage(p2);
+  });
+
+  document.getElementById('celebrateBtn').addEventListener('click', () => {
+    showPage(p3);
+    startBalloons();
+  });
+
+  document.getElementById('continueBtn').addEventListener('click', () => {
+    showPage(p4);
+  });
+
+  document.getElementById('nikallBtn').addEventListener('click', () => {
+    // optional: stop music
+    bgm.pause();
+    showPage(p5);
+  });
+
+  function showPage(page){
+    [p1,p2,p3,p4,p5].forEach(x=>x.classList.remove('active'));
+    page.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // balloons generator
+  function startBalloons(){
+    const stage = document.getElementById('stage');
+    const colors = ['#ff6b81','#ffb4c6','#ffd166','#9ad3bc','#b39ddb'];
+    for(let i=0;i<10;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const w = 40 + Math.random()*60;
+      b.style.width = w + 'px';
+      b.style.height = (w*1.25) + 'px';
+      b.style.background = colors[i % colors.length];
+      b.style.left = (Math.random()*90) + 'vw';
+      b.style.animation = `floatDown ${6 + Math.random()*6}s linear ${Math.random()*2}s forwards`;
+      b.style.opacity = 0.95;
+      stage.appendChild(b);
+    }
+    // remove balloons after animation ends to avoid clutter
+    setTimeout(()=> {
+      const bs = stage.querySelectorAll('.balloon');
+      bs.forEach(x=>x.remove());
+    }, 14000);
+  }
+
+  // Safety: if user wants to change filenames quickly
+  // If you renamed files, edit these constants:
+  // Example: const imgName = 'pic1.jpg'; const audioName = 'birthday_song.mp3';
+  // But current code uses the uploaded filenames directly in <img> and <audio>.
+</script>
+</body>
+</html>
